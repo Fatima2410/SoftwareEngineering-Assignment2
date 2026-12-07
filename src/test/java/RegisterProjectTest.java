@@ -5,7 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 public class RegisterProjectTest {
 
   private ProjectBridge bridge = ProjectBridgeFactory.createBridge();
-  
+
 @BeforeEach
 public void setUp() {
     bridge.resetSystem();
@@ -36,7 +36,7 @@ public void testRegisterProjectInvalidStudentId() {
 
     // Arrange
     String projectCode = "P001";
-    String[] studentIds = {"320000005", "3200001"};
+    String[] studentIds = {"320005", "320001"};
     String supervisorName = "שילת";
 
     // Act
@@ -59,8 +59,8 @@ public void testConcurrentRegistration() throws Exception {
     String projectCode = "P001";
     String supervisorName = "שילת";
 
-    String[] firstGroup = {"320000005", "320000013"};
-    String[] secondGroup = {"320000021", "320000039"};
+  String[] firstGroup = {"320005", "320013"};
+  String[] secondGroup = {"320021", "320039"}; 
 
     ExecutorService executor = Executors.newFixedThreadPool(2);
     CountDownLatch start = new CountDownLatch(1);
